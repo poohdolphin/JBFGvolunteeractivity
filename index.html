@@ -87,7 +87,7 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .gnav .in{max-width:1180px;margin:0 auto;height:100%;padding:0 22px;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;flex:none;min-height:44px}
 .logo-jb{background:#fff;border-radius:8px;padding:6px 8px;display:flex;align-items:center}
-.logo-jb img{height:15px;width:auto}
+.logo-jb img{height:18px;width:auto}
 .logo-x{width:1px;height:22px;background:var(--line2)}
 .logo-wv{display:flex;align-items:center;background:#fff;border-radius:8px;padding:4px 8px}
 .logo-wv img{height:20px;width:auto}
@@ -172,12 +172,34 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .it.key .body{background:var(--key-bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:20px 22px;box-shadow:0 10px 30px -18px rgba(10,33,80,.35)}
 .it.key h3{font-size:21px}
 
+/* ───────────── budget / follow-up (placeholder) ───────────── */
+#budget{border-top:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bud-wrap{max-width:1100px;margin:40px auto 0;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.bud-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bud{width:100%;min-width:720px;border-collapse:collapse;font-size:15px;line-height:1.5}
+.bud th,.bud td{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:middle;text-align:left}
+.bud th:last-child,.bud td:last-child{border-right:0}
+.bud thead th{background:#0a2150;color:#fff;font-weight:700;text-align:center;white-space:nowrap}
+.bud tbody th{font-weight:700;text-align:center;white-space:nowrap}
+.bud .sub{text-align:center}
+.bud .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bud .note{color:var(--ink2);white-space:pre-line}
+.bud tfoot th,.bud tfoot td{background:var(--key-bg);font-weight:700;border-bottom:0}
+.bud tfoot th{text-align:center}
+.bud tfoot td:last-child{font-weight:400;font-size:14px;color:var(--ink2)}
+.bud tfoot .num{font-size:17px;color:var(--ink)}
+.fu{max-width:760px;margin:40px auto 0;padding:0;list-style:none;counter-reset:fu;display:grid;gap:12px}
+.fu li{counter-increment:fu;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:17px}
+.fu li::before{content:counter(fu);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent-text);font-family:var(--en);font-weight:700;font-size:15px}
+
 /* ───────────── schedule photos ───────────── */
 .it.has-ph .body{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:4px 24px;align-items:start}
 .it.has-ph .txt{min-width:0}
 .ph{display:grid;gap:8px}
 .ph.two{grid-template-columns:1fr 1fr}
 .ph figcaption{grid-column:1 / -1}
+.ph.three button:first-child{grid-column:1 / -1;aspect-ratio:16/9}
 .it.has-ph.ph2 .body{grid-template-columns:minmax(0,1fr) 320px}
 .ph button{display:block;width:100%;padding:0;border:0;background:var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -197,7 +219,7 @@ footer{background:var(--soft);padding:80px 22px 64px;border-top:1px solid var(--
 .closing p{font-size:clamp(24px,3.6vw,40px);font-weight:300;letter-spacing:-.035em;line-height:1.35}
 .closing p b{font-weight:700}
 .flogos{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:40px;flex-wrap:wrap}
-.flogos .logo-jb img{height:20px}
+.flogos .logo-jb img{height:26px}
 .flogos .logo-wv img{height:28px}
 .flogos .wv-word{font-size:19px}
 .fnote{margin-top:28px;text-align:center;font-size:14px;color:var(--muted);line-height:1.8}
@@ -250,7 +272,7 @@ html.editing .editbar{display:flex}
 @media (max-width:600px){
   :root{--hh:56px}
   .gnav .in{padding:0 0 0 14px;gap:8px}
-  .logo-jb{padding:5px 6px}.logo-jb img{height:12px}
+  .logo-jb{padding:5px 6px}.logo-jb img{height:14px}
   .logo-wv{padding:4px 6px}.logo-wv img{height:16px}.wv-word{font-size:13px}
   .logo-x{display:none}
   .gnav nav a{padding:0 10px;font-size:13px}
@@ -274,13 +296,15 @@ html.editing .editbar{display:flex}
 <header class="gnav">
   <div class="in">
     <a class="brand" href="#top" aria-label="맨 위로 — JB금융지주 · 월드비전">
-      <span class="logo-jb"><img src="assets/jb-logo.jpg" alt="JB금융지주" width="152" height="27"></span>
+      <span class="logo-jb"><img src="assets/jb-logo-signature.jpg" alt="JB금융지주" width="118" height="18"></span>
       <span class="logo-x" aria-hidden="true"></span>
       <span class="logo-wv"><img src="assets/worldvision-logo.png" alt="월드비전" width="89" height="20"><span class="wv-word">World Vision</span></span>
     </a>
     <nav aria-label="페이지 메뉴" id="gnav-links">
       <a href="#intro">소개</a>
       <a href="#day1">DAY 1</a><a href="#day2">DAY 2</a><a href="#day3">DAY 3</a><a href="#day4">DAY 4</a><a href="#day5">DAY 5</a><a href="#day6">DAY 6</a><a href="#day7">DAY 7</a>
+      <a href="#budget">예산</a>
+      <a href="#followup">추후 논의 사항</a>
     </nav>
   </div>
   <span class="prog" aria-hidden="true"></span>
@@ -394,7 +418,7 @@ html.editing .editbar{display:flex}
 <section class="sec" id="intro">
   <div class="wrap center">
     <p class="eyebrow rv">About</p>
-    <h2 class="h2 rv" data-e="intro-title">마을 주민들과 식수환경을 함께 개선하는 7일</h2>
+    <h2 class="h2 rv" data-e="intro-title">마을 주민들과 함께 식수환경을 개선하는 3일</h2>
     <p class="lead rv" data-e="intro-lead">JB금융지주 임직원이 PPCBank, 월드비전 캄보디아와 함께 Sangkom Thmei 지역개발사업장의 Water for Life 사업 현장을 찾습니다. 저수지 수원 보호를 위한 나무 심기, 급수대·급수탑 부지 조성, 위생키트 포장과 전달까지 주민들과 함께합니다.</p>
 
     <div class="trio">
@@ -402,13 +426,13 @@ html.editing .editbar{display:flex}
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8Z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7Z"/></svg></div>
         <b>PROTECT</b>
         <h3 data-e="c1-title">수원 보호</h3>
-        <p data-e="c1-text">마을 저수지 둘레에 구덩이를 파고 나무를 심어, 흙이 쓸려 내려가지 않도록 수원을 지킵니다.</p>
+        <p data-e="c1-text">마을 저수지 둘레에 구덩이를 파고 나무를 심어 수원이 오염될 수 있는 가능성을 차단합니다.</p>
       </article>
       <article class="c rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="8" rx="2"/><path d="M8 11l-2 10M16 11l2 10M7 16h10"/></svg></div>
         <b>BUILD</b>
         <h3 data-e="c2-title">급수시설 기반 조성</h3>
-        <p data-e="c2-text">급수대(Water Station)와 급수탑(Water Tower)이 들어설 부지를 고르게 다져 깨끗한 물이 닿을 기반을 만듭니다.</p>
+        <p data-e="c2-text">급수대와 급수타워가 들어설 부지를 고르게 다져 안정적인 기반을 조성합니다.</p>
       </article>
       <article class="c rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
@@ -430,6 +454,41 @@ html.editing .editbar{display:flex}
 <!-- ───────── days (rendered from DAYS) ───────── -->
 <div id="days"></div>
 
+<!-- ───────── 예산 (내용 추후 입력) ───────── -->
+<section class="sec soft" id="budget" aria-labelledby="budget-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow rv">Budget</p>
+      <h2 class="h2 rv" id="budget-h">예산</h2>
+    </div>
+    <div class="bud-wrap rv" tabindex="0" role="region" aria-label="예산표 (좌우로 스크롤 가능)">
+      <table class="bud">
+        <caption class="sr">항목별 예산 (단위: 원)</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col">세목</th><th scope="col">금액 (원)</th><th scope="col">산출 기준 · 비고</th></tr></thead>
+        <tbody id="bud-body"></tbody>
+        <tfoot><tr><th scope="row">총계</th><td></td><td class="num" id="bud-total"></td><td>USD 기준 항목은 $1 = 1,470원 적용, 실제 환전 혹은 카드결제 시 환율 변동 가능</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 추후 논의 사항 (내용 추후 입력) ───────── -->
+<section class="sec" id="followup" aria-labelledby="followup-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow rv">Next steps</p>
+      <h2 class="h2 rv" id="followup-h">추후 논의 사항</h2>
+    </div>
+    <ol class="fu rv">
+      <li data-e="fu-1">양측 VIP 및 PPCBank 참여 인원 및 일정</li>
+      <li data-e="fu-2">2/25 폐회식 방식 논의</li>
+      <li data-e="fu-3">PPCBank 씨엠립 지점 방문 가능 여부 및 비자 초청장 발급 주체</li>
+      <li data-e="fu-4">유니세프와 공동 일정에 대한 조율 방식 (숙소, 리플렉션, 목요일 저녁식사, 관광일정 등)</li>
+      <li data-e="fu-5">정산 방식</li>
+    </ol>
+  </div>
+</section>
+
 </main>
 
 <!-- ───────── footer ───────── -->
@@ -439,7 +498,7 @@ html.editing .editbar{display:flex}
       <p data-e="closing">한 사람의 손길이, <b>한 마을의 물</b>이 됩니다.</p>
     </div>
     <div class="flogos">
-      <span class="logo-jb"><img src="assets/jb-logo.jpg" alt="JB금융지주" width="152" height="27"></span>
+      <span class="logo-jb"><img src="assets/jb-logo-signature.jpg" alt="JB금융지주" width="118" height="18"></span>
       <span class="logo-x" aria-hidden="true"></span>
       <span class="logo-wv"><img src="assets/worldvision-logo.png" alt="월드비전" width="125" height="28"><span class="wv-word">World Vision</span></span>
     </div>
@@ -492,35 +551,34 @@ const DAYS = [
       {t:'06:00–09:30', type:'meal', tag:'식사', title:'호텔 조식', loc:'Sokha 호텔'},
       {t:'09:30–10:00', type:'move', tag:'이동', title:'호텔 → PPCBank 씨엠립 지점 혹은 숙소 내 회의실', desc:'장소 TBC'},
       {t:'10:00–11:30', type:'event', tag:'오리엔테이션', title:'오리엔테이션', loc:'PPCBank 씨엠립 지점 또는 호텔 회의실', key:true,
-        ph:[['sokha-meeting.jpg','Sokha 호텔 회의실 (예시)']]},
+        ph:[['sokha-hall-1.jpg','Sokha 호텔 회의실'],['sokha-hall-2.jpg','오리엔테이션 장소 후보']]},
       {t:'11:30–12:00', type:'move', tag:'이동', title:'식당 이동'},
       {t:'12:00–13:00', type:'meal', tag:'식사', title:'점심', loc:'Family Rice Noodle & Chives Cakes',
         ph:[['family-noodle.jpg','Family Rice Noodle 대표 메뉴']]},
       {t:'13:00–13:30', type:'free', tag:'자유시간', title:'자유 시간'},
       {t:'13:30–16:30', type:'move', tag:'이동', title:'씨엠립 → 프레비히어 이동', desc:'약 3시간 소요'},
       {t:'16:30–18:00', type:'stay', tag:'숙소', title:'호텔 체크인 및 휴식', loc:'Ly Hout 호텔',
-        ph:[['lyhout-twin.jpg','Ly Hout 호텔 트윈룸'],['lyhout-view.jpg','Ly Hout 호텔 객실 전망']]},
+        ph:[['lyhout-twin.jpg','Ly Hout 호텔 트윈룸'],['lyhout-bath.jpg','Ly Hout 호텔 욕실']]},
       {t:'18:00–19:30', type:'meal', tag:'식사', title:'저녁 식사', loc:'Ly Hout 레스토랑',
-        ph:[['lyhout-rest-1.jpg','Ly Hout 레스토랑 내부']]},
+        ph:[['lyhout-rest-1.jpg','Ly Hout 레스토랑 내부'],['lyhout-vip.jpg','단체 이용 가능 룸']]},
       {t:'19:30~', type:'rest', tag:'휴식', title:'휴식'}
     ]},
   { date:'2027-02-23', theme:'수원지 보호 활동', city:'프레비히어 ↔ Pratheat 마을',
     items:[
-      {t:'06:00–08:00', type:'meal', tag:'식사', title:'호텔 조식', loc:'Ly Hout 호텔',
-        ph:[['lyhout-rest-2.jpg','Ly Hout 호텔 레스토랑']]},
+      {t:'06:00–08:00', type:'meal', tag:'식사', title:'호텔 조식', loc:'Ly Hout 호텔'},
       {t:'08:00–09:30', type:'move', tag:'이동', title:'프레비히어 시내 → Pratheat 마을',
         ph:[['village-road.jpg','Pratheat 마을 가는 길']]},
       {t:'09:30–09:40', type:'event', tag:'환영식', title:'환영식', loc:'중학교 도서관', key:true,
-        ph:[['library-out.jpg','중학교 도서관']]},
+        ph:[['school-gate.jpg','중학교 입구 (환영식 장소)']]},
       {t:'09:40–12:00', type:'serve', tag:'봉사 활동 ①', title:'저수지 주변 식수(植樹) 구덩이 파기', key:true,
-        ph:[['site-digging.jpg','봉사활동 구역']]},
+        ph:[['site-pond.jpg','마을 저수지']]},
       {t:'12:00–13:30', type:'meal', tag:'식사', title:'마을 주민과 함께하는 점심', loc:'중학교 도서관',
         ph:[['library-in-1.jpg','중학교 도서관 내부']]},
       {t:'13:30–16:00', type:'serve', tag:'봉사 활동 ②', title:'저수지 둘레 나무 심기', key:true,
         ph:[['site-pond.jpg','마을 저수지']]},
       {t:'16:00–17:30', type:'move', tag:'이동', title:'프레비히어 시내 복귀'},
       {t:'17:30–19:00', type:'meal', tag:'식사', title:'저녁 식사', loc:'Lake 95 인근 식당',
-        ph:[['lake95.jpg','Lake 95 인근 식당']]},
+        ph:[['lake95.jpg','Lake 95 인근 식당'],['lake95-food.jpg','저녁 메뉴 (반쎄오 등)']]},
       {t:'19:00~', type:'rest', tag:'휴식', title:'휴식', loc:'Ly Hout 호텔'}
     ]},
   { date:'2027-02-24', theme:'급수시설 부지 조성 · 학교 교류', city:'프레비히어 ↔ Pratheat 마을',
@@ -528,16 +586,15 @@ const DAYS = [
       {t:'06:00–08:00', type:'meal', tag:'식사', title:'호텔 조식', loc:'Ly Hout 호텔'},
       {t:'08:00–09:30', type:'move', tag:'이동', title:'프레비히어 시내 → Pratheat 마을'},
       {t:'09:30–12:00', type:'serve', tag:'봉사 활동 ③', title:'급수시설 부지 평탄화', desc:'A조 · 급수대(Water Station) 부지 평탄화\nB조 · 급수탑(Water Tower) 기초 부지 평탄화', key:true,
-        ph:[['site-flat-1.jpg','급수시설 예정 부지'],['site-flat-2.jpg','부지 주변 진입로']]},
+        ph:[['site-flat-1.jpg','급수시설 예정 부지'],['site-flat-2.jpg','부지 주변'],['water-tower.jpg','완공 후 급수탑 (예시)'],['water-station.jpg','완공 후 급수대 (예시)']]},
       {t:'12:00–13:30', type:'meal', tag:'식사', title:'점심', loc:'중학교 도서관',
         ph:[['lunchbox.jpg','도시락 예시']]},
       {t:'13:30–14:30', type:'exchange', tag:'교류 · 택 1', title:'중학생들과 함께하는 시간', loc:'짬로은 중학교', desc:'A팀 · 축구\nB팀 · 압사라 캄보디아 전통춤 배우기\nC팀 · 학교 환경 개선 활동',
-        ph:[['school-field.jpg','짬로은 중학교 운동장']]},
-      {t:'14:30–16:30', type:'serve', tag:'봉사 활동 ④', title:'위생키트 포장', loc:'중학교 도서관', key:true,
-        ph:[['library-in-2.jpg','중학교 도서관 내부']]},
+        ph:[['school-field.jpg','A팀 · 운동장'],['school-dance.jpg','B팀 · 전통춤 연습실'],['school-garden.jpg','C팀 · 가드닝 공간']]},
+      {t:'14:30–16:30', type:'serve', tag:'봉사 활동 ④', title:'위생키트 포장', loc:'중학교 도서관', key:true},
       {t:'16:30–18:00', type:'move', tag:'이동', title:'프레비히어 시내 복귀'},
       {t:'18:00–19:30', type:'meal', tag:'식사', title:'저녁 식사', loc:'Ly Hout 레스토랑',
-        ph:[['lyhout-out.jpg','Ly Hout 레스토랑 외관'],['lyhout-food.jpg','Ly Hout 레스토랑 메뉴']]},
+        ph:[['lyhout-buffet.jpg','석식 세팅 예시 (뷔페식)'],['lyhout-out.jpg','Ly Hout 레스토랑 외관']]},
       {t:'19:30~', type:'rest', tag:'휴식', title:'휴식'}
     ]},
   { date:'2027-02-25', theme:'위생키트 전달 및 폐회', city:'Pratheat 마을 → 씨엠립',
@@ -545,18 +602,18 @@ const DAYS = [
       {t:'06:00–07:30', type:'meal', tag:'식사', title:'호텔 조식', loc:'Ly Hout 호텔'},
       {t:'07:30–09:00', type:'move', tag:'이동', title:'프레비히어 시내 → Pratheat 마을'},
       {t:'09:00–12:00', type:'event', tag:'전달식', title:'폐회식 및 위생키트 전달식', loc:'중학교 또는 마을회관 (TBC)', key:true,
-        ph:[['community-hall.jpg','마을회관 (후보지)']]},
-      {t:'12:00–13:00', type:'meal', tag:'식사', title:'점심', loc:'중학교 도서관',
-        ph:[['lunchbox.jpg','도시락 예시']]},
+        ph:[['ceremony-1.jpg','위생키트 전달식 예시'],['ceremony-2.jpg','전달식 기념 촬영 예시'],['ceremony-3.jpg','행사장 전경 예시']]},
+      {t:'12:00–13:00', type:'meal', tag:'식사', title:'점심', loc:'중학교 도서관'},
       {t:'13:00–16:00', type:'move', tag:'이동', title:'Pratheat 마을 → 씨엠립'},
-      {t:'16:00–18:00', type:'stay', tag:'숙소', title:'호텔 체크인 및 휴식', loc:'Sokha 호텔',
-        ph:[['sokha-view.jpg','Sokha 호텔 객실']]},
-      {t:'18:00–21:00', type:'event', tag:'소감 나눔', title:'소감 나눔 및 저녁', loc:'호텔 회의실 혹은 식당 (TBC)', desc:'JB금융지주 주관', key:true}
+      {t:'16:00–18:00', type:'stay', tag:'숙소', title:'호텔 체크인 및 휴식', loc:'Sokha 호텔'},
+      {t:'18:00–21:00', type:'event', tag:'소감 나눔', title:'소감 나눔 및 저녁', loc:'호텔 회의실 혹은 식당 (TBC)', desc:'JB금융지주 주관', key:true,
+        ph:[['sokha-catering.jpg','호텔 회의실 케이터링 예시']]}
     ]},
   { date:'2027-02-26', theme:'씨엠립 문화 탐방 및 출국', city:'씨엠립 → 출국',
     items:[
       {t:'06:00–09:00', type:'meal', tag:'식사', title:'호텔 조식', loc:'Sokha 호텔'},
-      {t:'09:00–16:00', type:'tour', tag:'탐방', title:'체크아웃 및 앙코르와트 탐방', desc:'한국어 전문 가이드 동행'},
+      {t:'09:00–16:00', type:'tour', tag:'탐방', title:'앙코르와트 탐방', desc:'한국어 전문 가이드 동행',
+        ph:[['angkor.jpg','앙코르와트']]},
       {t:'16:00–22:00', type:'free', tag:'자유시간', title:'자유 시간', desc:'마사지, 쇼핑, 저녁 식사, 휴식 및 샤워'},
       {t:'22:00–23:00', type:'move', tag:'이동', title:'호텔 → 공항'},
       {t:'23:00–01:00', type:'flight', tag:'출국', title:'출국 수속 및 탑승', loc:'씨엠립 앙코르 국제공항'}
@@ -596,8 +653,8 @@ function renderDays(){
       const title = T(p + '-title', it.title);
       const loc = T(p + '-loc', it.loc || '');
       const desc = T(p + '-desc', it.desc || '');
-      const ph = (it.ph || []).slice(0, 2);
-      const photos = ph.length ? `<figure class="ph${ph.length > 1 ? ' two' : ''}">
+      const ph = (it.ph || []).slice(0, 4);
+      const photos = ph.length ? `<figure class="ph${ph.length > 1 ? ' two' : ''}${ph.length === 3 ? ' three' : ''}">
           ${ph.map(([file, cap]) => `<button type="button" class="ph-open" data-src="${esc(PHOTO_DIR + file)}" data-cap="${esc(cap)}" aria-label="사진 크게 보기: ${esc(cap)}"><img src="${esc(PHOTO_DIR + file)}" alt="${esc(cap)}" loading="lazy" decoding="async" width="400" height="300"></button>`).join('')}
           <figcaption>${esc(ph.map(x => x[1]).join(' · '))}</figcaption>
         </figure>` : '';
@@ -627,6 +684,49 @@ function renderDays(){
   }).join('');
 }
 
+/* ───────── 예산 (금액 단위: 원, 총계는 자동 합산) ───────── */
+const BUDGET = [
+  ['항공권', [
+    ['항공권', 18312000, '왕복항공권 ₩755,000 × 24인\n프놈펜 항공권 취소비용: ₩192,000'],
+    ['추가 수화물', 1000000, '공용 물품']]],
+  ['비자', [['캄보디아 입국 비자', 1234800, '$35 × 24명 × 1,470원']]],
+  ['보험', [['단체여행자보험', 720000, '₩30,000 × 24인']]],
+  ['숙박', [
+    ['씨엠립 숙박', 7497000, '$85 × 20개 × 3박 × 1,470원'],
+    ['프레비히어 숙박', 2646000, '$30 × 20개 × 3박 × 1,470원']]],
+  ['식비', [
+    ['식사', 10584000, '$20 × 12끼 × 30인 × 1,470원'],
+    ['음료 및 간식', 2000000, '봉사활동 중 물, 음료, 간식 포함']]],
+  ['차량', [['차량 렌트', 6468000, '25인승 렌트']]],
+  ['문화체험비', [['관광 · 문화체험', 1599360, '(가이드비용) $200 × 1,470원\n(입장권) $37 × 24명 × 1,470원']]],
+  ['잡비', [['물품구입비', 3000000, '보호구 · 공구 · 약품 구입비']]],
+  ['홍보', [['홍보비', 3000000, '5분 이내 영상 (크메르+영문 자막 ver.1편, 한글 자막 ver.1편), 국내언론보도, 폐회식']]],
+  ['오리엔테이션', [
+    ['식사 및 간식비', 1200000, '₩50,000 (식비, 음료 및 간식비) × 24명'],
+    ['워크북 제작', 240000, '₩10,000 × 24개'],
+    ['물품구입비', 100000, '₩100,000 × 1회']]],
+  ['사전답사비', [
+    ['항공비', 800000, '₩800,000 × 1인 / 유니세프와 분담'],
+    ['비자비', 51450, '$35 × 1회 × 1,470원 / 유니세프와 분담'],
+    ['숙박비', 1029000, '$100 × 2개 × 3박 × 1,470원\n$100 × 1개 × 1박 × 1,470원\n유니세프와 분담'],
+    ['식비', 352800, '$30 × 4일 × 2인 × 1,470원 / 유니세프와 분담'],
+    ['여행자보험', 20000, '₩20,000 × 1명 / 유니세프와 분담'],
+    ['교통비', 147000, '$100 × 1회 × 1,470원']]],
+  ['예비비', [['예비비', 5000000, '예산의 약 10%']]],
+  ['행정비', [['행정비', 9670127, '봉사활동 예산의 약 15% · 사업비 행정비 누락분 포함']]]
+];
+const won = n => n.toLocaleString('ko-KR');
+function renderBudget(){
+  const body = document.getElementById('bud-body');
+  if (!body) return;
+  let total = 0;
+  body.innerHTML = BUDGET.map(([cat, rows]) => rows.map(([sub, amt, note], i) => {
+    total += amt;
+    return `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${rows.length}">${esc(cat)}</th>` : ''}<td class="sub">${esc(sub)}</td><td class="num">${won(amt)}</td><td class="note">${esc(note)}</td></tr>`;
+  }).join('')).join('');
+  document.getElementById('bud-total').textContent = won(total);
+}
+
 /* 정적 문구(data-e)에 저장된 수정 반영 — 원문은 innerHTML 로 보관 */
 const STATIC_HTML = {};
 function applyStatic(){
@@ -639,7 +739,7 @@ function applyStatic(){
   });
 }
 
-function renderAll(){ renderDays(); applyStatic(); observeReveal(); }
+function renderAll(){ renderDays(); renderBudget(); applyStatic(); observeReveal(); }
 
 /* ───────── reveal + scroll spy ───────── */
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
