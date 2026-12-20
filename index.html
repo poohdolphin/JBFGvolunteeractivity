@@ -716,13 +716,13 @@ const BUDGET = [
     ['교통비', 147000, '$100 × 1회 × 1,470원']]]
 ];
 /* 예비비 = 600만원 고정
-   행정비 = (항공권~사전답사비 합계 + 예비비)의 10% + 사업비 행정비 누락분 4,397,460원, 10원 미만 절삭 */
+   기획운영비 = (항공권~사전답사비 합계 + 예비비)의 10% + 사업비 행정비 누락분 4,397,460원, 10원 미만 절삭 */
 const BUD_SUB = BUDGET.reduce((a, [, rows]) => a + rows.reduce((b, r) => b + r[1], 0), 0);
 const BUD_RESERVE = 6000000;
 const BUD_ADMIN = Math.floor((Math.round((BUD_SUB + BUD_RESERVE) * 0.10) + 4397460) / 10) * 10;
 BUDGET.push(
   ['예비비', [['예비비', BUD_RESERVE, '사업비의 약 10%']]],
-  ['행정비', [['행정비', BUD_ADMIN, '총 예산의 10% 및 사업비 행정비 포함']]]
+  ['기획운영비', [['기획운영비', BUD_ADMIN, '총 예산의 10% 및 사업비 행정비 포함']]]
 );
 const won = n => n.toLocaleString('ko-KR');
 function renderBudget(){
