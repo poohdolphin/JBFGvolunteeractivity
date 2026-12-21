@@ -193,6 +193,36 @@ h1,h2,h3,h4{font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .fu li{counter-increment:fu;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:17px}
 .fu li::before{content:counter(fu);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent-text);font-family:var(--en);font-weight:700;font-size:15px}
 
+/* ───────────── village map ───────────── */
+#map{border-top:1px solid var(--line)}
+.map-wrap{max-width:1040px;margin:40px auto 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center}
+.map-svg{display:block;width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.m-road{fill:none;stroke:var(--ground);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.m-road-c{fill:none;stroke:var(--ground2);stroke-width:2;stroke-dasharray:6 8;stroke-linecap:round;stroke-linejoin:round}
+.m-tree circle{fill:var(--hill2);opacity:.55}
+.m-node rect{fill:var(--card);stroke:var(--line2);stroke-width:2}
+.m-node.act rect{fill:var(--key-bg);stroke:var(--accent);stroke-width:3}
+.m-node.pond ellipse{fill:var(--water2);stroke:var(--accent);stroke-width:3}
+.m-node.site rect{stroke-dasharray:8 6}
+.m-txt{fill:var(--ink);font-family:var(--kr);font-size:21px;font-weight:700;text-anchor:middle;letter-spacing:-.02em}
+.m-txt.sm{font-size:18px}
+.pond .m-txt{fill:#0f1b33}
+.m-num{fill:var(--btn-bg);stroke:var(--card);stroke-width:3}
+.m-node.act .m-num{fill:var(--accent)}
+.m-n{fill:#fff;font-family:var(--en);font-size:15px;font-weight:700;text-anchor:middle}
+.m-dist{fill:var(--accent-text);font-family:var(--kr);font-size:17px;font-weight:700;text-anchor:middle;stroke:var(--card);stroke-width:6px;stroke-linejoin:round;paint-order:stroke}
+.map-key{list-style:none;padding:0;margin:0;counter-reset:mk;display:grid;gap:10px}
+.map-key li{counter-increment:mk;display:grid;grid-template-columns:32px 1fr auto;column-gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.map-key li::before{content:counter(mk);grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn-bg);color:#fff;font-family:var(--en);font-weight:700;font-size:14px}
+.map-key li.act{border-color:var(--accent);background:var(--key-bg)}
+.map-key li.act::before{background:var(--accent)}
+.map-key b{font-size:16px}
+.map-key span{grid-column:2;font-size:14px;color:var(--muted)}
+.map-key em{grid-column:3;grid-row:1 / span 2;font-style:normal;font-family:var(--en);font-size:13px;font-weight:600;color:var(--accent-text);white-space:nowrap}
+.map-note{text-align:center;margin-top:20px;font-size:14px;color:var(--muted)}
+@media (max-width:800px){.map-wrap{grid-template-columns:1fr;gap:20px}}
+@media (max-width:600px){.map-svg{padding:6px}.m-txt{font-size:25px}.m-txt.sm{font-size:20px}.m-n{font-size:17px}.m-dist{font-size:21px}}
+
 /* ───────────── schedule photos ───────────── */
 .it.has-ph .body{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:4px 24px;align-items:start}
 .it.has-ph .txt{min-width:0}
@@ -303,6 +333,7 @@ html.editing .editbar{display:flex}
     <nav aria-label="페이지 메뉴" id="gnav-links">
       <a href="#intro">소개</a>
       <a href="#day1">DAY 1</a><a href="#day2">DAY 2</a><a href="#day3">DAY 3</a><a href="#day4">DAY 4</a><a href="#day5">DAY 5</a><a href="#day6">DAY 6</a><a href="#day7">DAY 7</a>
+      <a href="#map">약도</a>
       <a href="#budget">예산</a>
       <a href="#followup">추후 논의 사항</a>
     </nav>
@@ -453,6 +484,53 @@ html.editing .editbar{display:flex}
 
 <!-- ───────── days (rendered from DAYS) ───────── -->
 <div id="days"></div>
+
+<!-- ───────── 마을 약도 (개략도 · 실제 좌표 없음) ───────── -->
+<section class="sec" id="map" aria-labelledby="map-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow rv">Village Map</p>
+      <h2 class="h2 rv" id="map-h">Pratheat 마을 약도</h2>
+    </div>
+    <div class="map-wrap rv">
+      <svg class="map-svg" viewBox="0 0 600 580" role="img" aria-labelledby="map-t map-d">
+        <title id="map-t">Pratheat 마을 약도</title>
+        <desc id="map-d">중학교 바로 아래 10초 이내 거리에 초등학교가 있고, 초등학교에서 도보 5분 거리에 코뮌 회관이 있습니다. 코뮌 회관 오른쪽 도보 1분 거리에 군 교육청이 있습니다. 코뮌 회관에서 길을 따라 도보 5분이면 왼쪽 아래 식수원(저수지)에 닿고, 식수원 왼쪽에 식수타워·식수대 부지가 있습니다.</desc>
+        <!-- 길 -->
+        <path class="m-road" d="M370 56V302H520 M370 302V398H250V470"/>
+        <path class="m-road-c" d="M370 56V302H520 M370 302V398H250V470"/>
+        <!-- 나무 장식 -->
+        <g class="m-tree"><circle cx="210" cy="90" r="16"/><circle cx="236" cy="122" r="11"/><circle cx="530" cy="130" r="15"/><circle cx="555" cy="165" r="10"/><circle cx="190" cy="250" r="13"/><circle cx="520" cy="420" r="16"/><circle cx="490" cy="455" r="11"/><circle cx="80" cy="400" r="14"/><circle cx="390" cy="520" r="13"/><circle cx="415" cy="548" r="9"/></g>
+        <!-- 거리 -->
+        <text class="m-dist" x="396" y="111" text-anchor="start">10초 이내</text>
+        <text class="m-dist" x="396" y="226" text-anchor="start">도보 5분</text>
+        <text class="m-dist" x="464" y="360">도보 1분</text>
+        <text class="m-dist" x="310" y="384">도보 5분</text>
+        <!-- ① 중학교 -->
+        <g class="m-node act"><rect x="290" y="24" width="160" height="64" rx="14"/><text class="m-txt" x="370" y="63">중학교</text><circle class="m-num" cx="290" cy="24" r="15"/><text class="m-n" x="290" y="29">1</text></g>
+        <!-- ② 초등학교 (10초 이내) -->
+        <g class="m-node"><rect x="290" y="122" width="160" height="64" rx="14"/><text class="m-txt" x="370" y="161">초등학교</text><circle class="m-num" cx="290" cy="122" r="15"/><text class="m-n" x="290" y="127">2</text></g>
+        <!-- ③ 코뮌 회관 -->
+        <g class="m-node"><rect x="290" y="270" width="160" height="64" rx="14"/><text class="m-txt" x="370" y="309">코뮌 회관</text><circle class="m-num" cx="290" cy="270" r="15"/><text class="m-n" x="290" y="275">3</text></g>
+        <!-- ④ 군 교육청 -->
+        <g class="m-node"><rect x="478" y="270" width="112" height="64" rx="14"/><text class="m-txt sm" x="534" y="308">군 교육청</text><circle class="m-num" cx="478" cy="270" r="15"/><text class="m-n" x="478" y="275">4</text></g>
+        <!-- ⑤ 식수원 -->
+        <g class="m-node act pond"><ellipse cx="250" cy="506" rx="100" ry="58"/><text class="m-txt" x="250" y="513">식수원</text><circle class="m-num" cx="168" cy="464" r="15"/><text class="m-n" x="168" y="469">5</text></g>
+        <!-- ⑥ 식수타워 · 식수대 부지 -->
+        <g class="m-node act site"><rect x="18" y="454" width="124" height="104" rx="14"/><text class="m-txt sm" x="80" y="498">식수타워 ·</text><text class="m-txt sm" x="80" y="526">식수대 부지</text><circle class="m-num" cx="18" cy="454" r="15"/><text class="m-n" x="18" y="459">6</text></g>
+      </svg>
+      <ol class="map-key">
+        <li class="act"><b>중학교</b><span>환영식 · 베이스캠프(도서관) · 학생 교류</span><em>DAY 3–5</em></li>
+        <li><b>초등학교</b><span>위생키트 배분 대상</span></li>
+        <li><b>코뮌 회관</b></li>
+        <li><b>군 교육청</b><span>VIP 대기 장소</span></li>
+        <li class="act"><b>식수원 (마을 저수지)</b><span>식수(植樹) 구덩이 파기 · 나무 심기</span><em>DAY 3</em></li>
+        <li class="act"><b>식수타워 · 식수대 부지</b><span>급수시설 부지 평탄화</span><em>DAY 4</em></li>
+      </ol>
+    </div>
+    <p class="map-note rv">주황색은 봉사활동 장소입니다.</p>
+  </div>
+</section>
 
 <!-- ───────── 예산 (내용 추후 입력) ───────── -->
 <section class="sec soft" id="budget" aria-labelledby="budget-h">
